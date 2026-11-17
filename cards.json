@@ -1,0 +1,32 @@
+{
+  "classic": {
+    "info": "box",
+    "focusScale": 1.08,
+    "mask": "images/card_mask.png",
+    "boxHeight": 104,
+    "boxColor": "cardInfo",
+    "boxFocusedColor": "accent",
+    "textFocusedColor": "#ffffff"
+  },
+  "glass": {
+    "info": "overlay",
+    "focusScale": 1.1,
+    "mask": "images/card_mask.png",
+    "shadow": "images/card_shadow.9.png",
+    "shadowMargin": 36,
+    "shadowDrop": 10,
+    "outline": "images/card_ring.9.png",
+    "overlayPanel": "images/card_info.9.png",
+    "overlayTextColor": "text",
+    "preview": true
+  },
+  "featured": {
+    "base": "glass",
+    "info": "none",
+    "preview": false
+  },
+  "bubble": {
+    "base": "glass",
+    "focusScale": 1.15
+  }
+}

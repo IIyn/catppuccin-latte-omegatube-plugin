@@ -1,0 +1,15 @@
+{
+  "mode": "overlay",
+  "width": 110,
+  "openWidth": 330,
+  "shift": 25,
+  "fade": "images/menu_fade.png",
+  "fadeTail": 150,
+  "chip": "images/menu_chip.9.png",
+  "idleOpacity": 0.35,
+  "openOpacity": 0.75,
+  "underlineColor": "accent",
+  "icons": {
+    "subscriptions": "images/icons/heart.png"
+  }
+}

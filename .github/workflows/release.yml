@@ -1,0 +1,25 @@
+# Push a tag vX.Y.Z (the same version as plugin.json) to publish plugin.zip as a release asset.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the version
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "plugin.json says $version but the tag is $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+      - name: Pack
+        run: ./make-zip.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" plugin.zip --title "Catppuccin Latte $GITHUB_REF_NAME" --generate-notes

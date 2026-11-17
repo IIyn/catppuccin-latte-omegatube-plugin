@@ -1,0 +1,38 @@
+{
+  "feeds": "rows",
+  "header": false,
+  "rows": {
+    "top": 120,
+    "underRail": true,
+    "inset": 75,
+    "card": "bubble",
+    "cardWidth": 352,
+    "cardGap": 30,
+    "rowHeight": 374,
+    "firstCard": "featured",
+    "firstCardWidth": 317,
+    "firstCardGap": 34,
+    "firstRowHeight": 340,
+    "firstRowTop": 500,
+    "flatFeatured": 10,
+    "gridColumns": 5,
+    "gridCardWidth": 330,
+    "gridGap": 30,
+    "gridRowHeight": 300,
+    "gridTitledRowHeight": 360
+  },
+  "grid": { "top": 600, "left": 45 },
+  "hero": {
+    "leftScrim": "images/hero_left.png",
+    "bottomScrim": "images/hero_bottom.png",
+    "titleWidth": 820,
+    "titleSize": 56,
+    "videoPreview": true
+  },
+  "tintBelowFirstRow": true,
+  "fades": {
+    "left": "images/fade_left.png",
+    "right": "images/fade_right.png",
+    "bottom": "images/fade_bottom.png"
+  }
+}

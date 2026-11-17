@@ -1,0 +1,10 @@
+{
+  "id": "io.github.iiyn.catppuccin-latte",
+  "name": "@name",
+  "version": "1.0.0",
+  "author": "IIyn",
+  "description": "@description",
+  "homepage": "https://github.com/IIyn/catppuccin-latte-omegatube-plugin",
+  "sdk": "1.0",
+  "update": "https://github.com/IIyn/catppuccin-latte-omegatube-plugin/releases/latest/download/plugin.zip"
+}
