@@ -250,6 +250,29 @@ Icons are white on transparent (the app draws them in the `icon` colour), 96 x 9
 
 ## Try it on a TV
 
+**The quick way, with a dev build of OmegaTube** (you build the app yourself, see
+[Development](https://github.com/IIyn/omegatube#development)): your plugin shows up in the official list and installs
+in one click, and every change becomes an update.
+
+1. Put your plugin folder next to the `omegatube` clone and start the dev server from there:
+   ```sh
+   omegatube/tools/plugin-index/serve_dev.py catppuccin-latte-omegatube-plugin --host 192.168.1.17
+   ```
+   `--host` is your computer's address on the local network (`10.0.2.2` for the Tizen TV emulator). It packs the
+   plugin itself: no need to run `make-zip.sh`.
+2. Build and install OmegaTube with the address it prints:
+   ```sh
+   cd omegatube
+   OMEGA_DEV_PLUGINS=http://192.168.1.17:8767/index.json OMEGA_DEV_LOG=192.168.1.17:5555 scripts/build-app.sh
+   TV_IP=192.168.1.x scripts/deploy.sh
+   ```
+   `OMEGA_DEV_LOG` is optional: with `scripts/serve-test-media.sh` running, it shows the app's log, including what it
+   found wrong in your files.
+3. On the TV: Settings › Interface › Official plugins › "Catppuccin Latte (dev)" › Install.
+4. Edit the files, leave Interface and open it again: the plugin offers "Update". Install it to see the change.
+
+**With the OmegaTube app you already have** (no build):
+
 1. Pack: `./make-zip.sh` (writes `plugin.zip`).
 2. Serve the folder from your computer: `python3 -m http.server 8000`.
 3. On the TV: Settings › Interface › Add a plugin by its address: `http://<your computer's IP>:8000/plugin.zip`
@@ -271,9 +294,11 @@ People who installed it by address get the new version with Settings › Interfa
 ## Get it validated
 
 Validated plugins are listed in the app and on [the official plugins page](https://iiyn.github.io/omegatube/plugins/),
-and install without a warning. Open an issue on OmegaTube titled "Plugin validation request" with the release's
-`plugin.zip` link (`.../releases/download/v1.0.0/plugin.zip`, not `latest`) and a screenshot. A validation covers
-that exact file; each new version is validated again.
+and install without a warning. Fill in a
+[Plugin validation request](https://github.com/IIyn/omegatube/issues/new?template=plugin-validation.yml) on
+OmegaTube with the release's `plugin.zip` link (`.../releases/download/v1.0.0/plugin.zip`, not `latest`), your
+repository, a screenshot and the TVs you tried it on. A validation covers that exact file; each new version is
+validated again.
 
 ## Versions of the format
 
