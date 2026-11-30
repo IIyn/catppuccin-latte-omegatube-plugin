@@ -256,14 +256,14 @@ in one click, and every change becomes an update.
 
 1. Put your plugin folder next to the `omegatube` clone and start the dev server from there:
    ```sh
-   omegatube/tools/plugin-index/serve_dev.py catppuccin-latte-omegatube-plugin --host 192.168.1.17
+   omegatube/tools/plugin-index/serve_dev.py catppuccin-latte-omegatube-plugin --host 192.168.1.X
    ```
    `--host` is your computer's address on the local network (`10.0.2.2` for the Tizen TV emulator). It packs the
    plugin itself: no need to run `make-zip.sh`.
 2. Build and install OmegaTube with the address it prints:
    ```sh
    cd omegatube
-   OMEGA_DEV_PLUGINS=http://192.168.1.17:8767/index.json OMEGA_DEV_LOG=192.168.1.17:5555 scripts/build-app.sh
+   OMEGA_DEV_PLUGINS=http://192.168.1.17:8767/index.json OMEGA_DEV_LOG=192.168.1.X:5555 scripts/build-app.sh
    TV_IP=192.168.1.x scripts/deploy.sh
    ```
    `OMEGA_DEV_LOG` is optional: with `scripts/serve-test-media.sh` running, it shows the app's log, including what it
